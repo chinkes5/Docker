@@ -1,98 +1,65 @@
 {
   "AppArmorProfile": "docker-default",
-  "Args": ["unifi"],
+  "Args": [],
   "Config": {
     "AttachStderr": true,
     "AttachStdin": false,
     "AttachStdout": true,
-    "Cmd": ["unifi"],
+    "Cmd": null,
     "Domainname": "",
-    "Entrypoint": ["/usr/local/bin/docker-entrypoint.sh"],
+    "Entrypoint": ["/init"],
     "Env": [
-      "SYSTEM_IP=192.168.1.112",
-      "TZ=America/Denver",
-      "PUID=100",
-      "PGID=1026",
-      "UNIFI_DB_HOST=127.0.0.1",
+      "API_KEY=key",
+      "ZONE=chinkes.com",
+      "SUBDOMAIN=home",
+      "PROXIED=false",
+      "CRON=\"@daily\"",
       "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-      "BASEDIR=/usr/lib/unifi",
-      "DATADIR=/unifi/data",
-      "LOGDIR=/unifi/log",
-      "CERTDIR=/unifi/cert",
-      "RUNDIR=/unifi/run",
-      "ORUNDIR=/var/run/unifi",
-      "ODATADIR=/var/lib/unifi",
-      "OLOGDIR=/var/log/unifi",
-      "CERTNAME=cert.pem",
-      "CERT_PRIVATE_NAME=privkey.pem",
-      "CERT_IS_CHAIN=false",
-      "GOSU_VERSION=1.10",
-      "BIND_PRIV=true",
-      "RUNAS_UID0=true",
-      "UNIFI_GID=999",
-      "UNIFI_UID=999"
+      "QEMU_ARCH=x86_64",
+      "S6_KEEP_ENV=1",
+      "S6_BEHAVIOUR_IF_STAGE2_FAILS=2",
+      "CF_API=https://api.cloudflare.com/client/v4",
+      "RRTYPE=A"
     ],
-    "ExposedPorts": {
-      "10001/udp": {},
-      "3478/udp": {},
-      "5514/udp": {},
-      "6789/tcp": {},
-      "8080/tcp": {},
-      "8443/tcp": {},
-      "8843/tcp": {},
-      "8880/tcp": {}
-    },
-    "Healthcheck": {
-      "StartPeriod": 300000000000,
-      "Test": ["CMD-SHELL", "/usr/local/bin/docker-healthcheck.sh || exit 1"]
-    },
-    "Hostname": "9d18bffa79b2",
-    "Image": "jacobalberty/unifi:v10.0.162",
+    "Hostname": "ded1506786ee",
+    "Image": "oznu/cloudflare-ddns:latest",
     "Labels": {
-      "com.centurylinklabs.watchtower.enable": "false",
-      "com.docker.compose.config-hash": "3089650b9272e70f91d9a9773593352dc957af58419f5030ee83fb1ed7c222f7",
+      "com.docker.compose.config-hash": "2832abdf638b84ff4134ada37cbf3001c99e52e6722292d5012b42744cc9ca79",
       "com.docker.compose.container-number": "1",
       "com.docker.compose.depends_on": "",
-      "com.docker.compose.image": "sha256:215c29df220ea8fa2d8dafa33dc8537ad8aa101ae1fcd89d9172b9225955d86c",
+      "com.docker.compose.image": "sha256:a2e30a1da73e068365c60fa601778c8ccd4ad134f8ddc1eed39f59070bfe5397",
       "com.docker.compose.oneoff": "False",
-      "com.docker.compose.project": "unifi_controller",
-      "com.docker.compose.project.config_files": "/data/compose/135/docker-compose.yml",
-      "com.docker.compose.project.working_dir": "/data/compose/135",
-      "com.docker.compose.replace": "unifi_controller_controller",
-      "com.docker.compose.service": "controller",
-      "com.docker.compose.version": "",
-      "maintainer": "Jacob Alberty <jacob.alberty@foundigital.com>",
-      "org.opencontainers.image.created": "2025-12-12T05:26:06.142Z",
-      "org.opencontainers.image.description": "Unifi Docker files",
-      "org.opencontainers.image.licenses": "MIT",
-      "org.opencontainers.image.ref.name": "ubuntu",
-      "org.opencontainers.image.revision": "013d78ae7894ef8faadde6aee5328e30230dc1fc",
-      "org.opencontainers.image.source": "https://github.com/jacobalberty/unifi-docker",
-      "org.opencontainers.image.title": "unifi-docker",
-      "org.opencontainers.image.url": "https://github.com/jacobalberty/unifi-docker",
-      "org.opencontainers.image.version": "v10.0.162"
+      "com.docker.compose.project": "cloudflare_ddns",
+      "com.docker.compose.project.config_files": "/data/compose/81/docker-compose.yml",
+      "com.docker.compose.project.environment_file": "/data/compose/81/stack.env",
+      "com.docker.compose.project.working_dir": "/data/compose/81",
+      "com.docker.compose.replace": "1e5416206f9af018d140ac9a2b0be0bf2cc31129b1f695602a45b05db0a2700b",
+      "com.docker.compose.service": "cloudflare-ddns",
+      "com.docker.compose.version": "2.20.2"
     },
     "OnBuild": null,
     "OpenStdin": false,
     "StdinOnce": false,
     "Tty": false,
     "User": "",
-    "Volumes": {
-      "/unifi": {},
-      "/unifi/run": {}
-    },
-    "WorkingDir": "/unifi"
+    "Volumes": null,
+    "WorkingDir": ""
   },
-  "Created": "2026-10-13T20:04:53.362207067Z",
-  "Driver": "btrfs",
+  "Created": "2024-04-21T17:46:06.604313266Z",
+  "Driver": "overlay2",
   "ExecIDs": null,
   "GraphDriver": {
-    "Data": null,
-    "Name": "btrfs"
+    "Data": {
+      "LowerDir": "/var/lib/docker/overlay2/b9f6855e6c9c171211fc4f32801a1671e4a842ae1c753a8d6fa344efcd17cece-init/diff:/var/lib/docker/overlay2/ba937ca55dad399ca63b89905b9c21dd59ea31c01a4b458b091008bfa77cef58/diff:/var/lib/docker/overlay2/9a8e03d2b289f7e25508417b570365ece9c5202768a745b0a5aebb93853750cc/diff:/var/lib/docker/overlay2/775b5a8a016a04826fc20a7755ce8b1524ee4bcbbc69d23b42bb3289edcf1fd8/diff:/var/lib/docker/overlay2/9fc11bcc08702a8ef6ae52ca6f86f190e74ef718249a7f74d247bcfc62477c5a/diff:/var/lib/docker/overlay2/e726be4ac51f826534d5a9a61a35e809d34443b7be5b2b6ac164bb69505d0fa0/diff",
+      "MergedDir": "/var/lib/docker/overlay2/b9f6855e6c9c171211fc4f32801a1671e4a842ae1c753a8d6fa344efcd17cece/merged",
+      "UpperDir": "/var/lib/docker/overlay2/b9f6855e6c9c171211fc4f32801a1671e4a842ae1c753a8d6fa344efcd17cece/diff",
+      "WorkDir": "/var/lib/docker/overlay2/b9f6855e6c9c171211fc4f32801a1671e4a842ae1c753a8d6fa344efcd17cece/work"
+    },
+    "Name": "overlay2"
   },
   "HostConfig": {
     "AutoRemove": false,
-    "Binds": ["unifi_controller_unifi-data:/unifi:rw"],
+    "Binds": null,
     "BlkioDeviceReadBps": null,
     "BlkioDeviceReadIOps": null,
     "BlkioDeviceWriteBps": null,
@@ -103,7 +70,7 @@
     "CapDrop": null,
     "Cgroup": "",
     "CgroupParent": "",
-    "CgroupnsMode": "host",
+    "CgroupnsMode": "private",
     "ConsoleSize": [0, 0],
     "ContainerIDFile": "",
     "CpuCount": 0,
@@ -125,13 +92,12 @@
     "GroupAdd": null,
     "IOMaximumBandwidth": 0,
     "IOMaximumIOps": 0,
-    "Init": true,
     "IpcMode": "private",
     "Isolation": "",
     "Links": null,
     "LogConfig": {
       "Config": {},
-      "Type": "db"
+      "Type": "json-file"
     },
     "MaskedPaths": [
       "/proc/asound",
@@ -150,61 +116,12 @@
     "MemorySwap": 0,
     "MemorySwappiness": null,
     "NanoCpus": 0,
-    "NetworkMode": "unifi",
-    "OomKillDisable": false,
+    "NetworkMode": "cloudflare_ddns_default",
+    "OomKillDisable": null,
     "OomScoreAdj": 0,
     "PidMode": "",
     "PidsLimit": null,
-    "PortBindings": {
-      "10001/udp": [
-        {
-          "HostIp": "",
-          "HostPort": "10001"
-        }
-      ],
-      "3478/udp": [
-        {
-          "HostIp": "",
-          "HostPort": "3478"
-        }
-      ],
-      "5514/udp": [
-        {
-          "HostIp": "",
-          "HostPort": "5514"
-        }
-      ],
-      "6789/tcp": [
-        {
-          "HostIp": "",
-          "HostPort": "6789"
-        }
-      ],
-      "8080/tcp": [
-        {
-          "HostIp": "",
-          "HostPort": "8080"
-        }
-      ],
-      "8443/tcp": [
-        {
-          "HostIp": "",
-          "HostPort": "8443"
-        }
-      ],
-      "8843/tcp": [
-        {
-          "HostIp": "",
-          "HostPort": "8843"
-        }
-      ],
-      "8880/tcp": [
-        {
-          "HostIp": "",
-          "HostPort": "8880"
-        }
-      ]
-    },
+    "PortBindings": {},
     "Privileged": false,
     "PublishAllPorts": false,
     "ReadonlyPaths": [
@@ -228,35 +145,14 @@
     "VolumeDriver": "",
     "VolumesFrom": null
   },
-  "HostnamePath": "/volume5/@docker/containers/9d18bffa79b2ac03e648f0b2b32b0014e37ea7cb9b4318cf00e1dfb251e24660/hostname",
-  "HostsPath": "/volume5/@docker/containers/9d18bffa79b2ac03e648f0b2b32b0014e37ea7cb9b4318cf00e1dfb251e24660/hosts",
-  "Id": "9d18bffa79b2ac03e648f0b2b32b0014e37ea7cb9b4318cf00e1dfb251e24660",
-  "Image": "sha256:215c29df220ea8fa2d8dafa33dc8537ad8aa101ae1fcd89d9172b9225955d86c",
-  "LogPath": "/volume5/@docker/containers/9d18bffa79b2ac03e648f0b2b32b0014e37ea7cb9b4318cf00e1dfb251e24660/log.db",
+  "HostnamePath": "/var/lib/docker/containers/ded1506786ee6efd97ed61d7411063b02475c9b56b1f3e6822f1d80986a47b33/hostname",
+  "HostsPath": "/var/lib/docker/containers/ded1506786ee6efd97ed61d7411063b02475c9b56b1f3e6822f1d80986a47b33/hosts",
+  "Id": "ded1506786ee6efd97ed61d7411063b02475c9b56b1f3e6822f1d80986a47b33",
+  "Image": "sha256:a2e30a1da73e068365c60fa601778c8ccd4ad134f8ddc1eed39f59070bfe5397",
+  "LogPath": "/var/lib/docker/containers/ded1506786ee6efd97ed61d7411063b02475c9b56b1f3e6822f1d80986a47b33/ded1506786ee6efd97ed61d7411063b02475c9b56b1f3e6822f1d80986a47b33-json.log",
   "MountLabel": "",
-  "Mounts": [
-    {
-      "Destination": "/unifi",
-      "Driver": "local",
-      "Mode": "rw",
-      "Name": "unifi_controller_unifi-data",
-      "Propagation": "",
-      "RW": true,
-      "Source": "/volume5/@docker/volumes/unifi_controller_unifi-data/_data",
-      "Type": "volume"
-    },
-    {
-      "Destination": "/unifi/run",
-      "Driver": "local",
-      "Mode": "",
-      "Name": "b7a70685e2683e0718fe42ceca2f0adbcece092c221fd6a155b564012b4a5a12",
-      "Propagation": "",
-      "RW": true,
-      "Source": "/volume5/@docker/volumes/b7a70685e2683e0718fe42ceca2f0adbcece092c221fd6a155b564012b4a5a12/_data",
-      "Type": "volume"
-    }
-  ],
-  "Name": "/unifi_controller_controller",
+  "Mounts": [],
+  "Name": "/cloudflare_ddns-cloudflare-ddns-1",
   "NetworkSettings": {
     "Bridge": "",
     "EndpointID": "",
@@ -271,119 +167,38 @@
     "LinkLocalIPv6PrefixLen": 0,
     "MacAddress": "",
     "Networks": {
-      "unifi": {
+      "cloudflare_ddns_default": {
         "Aliases": [
-          "unifi_controller_controller",
-          "controller",
-          "9d18bffa79b2"
+          "cloudflare_ddns-cloudflare-ddns-1",
+          "cloudflare-ddns",
+          "ded1506786ee"
         ],
         "DriverOpts": null,
-        "EndpointID": "348854828bbe5e018082ce7c6f512448e338ffffccd77d86d21f219c49aba371",
-        "Gateway": "192.168.176.1",
+        "EndpointID": "e1efbc222b0a728b1edc222b931bcc2f4072ff503f328a439f4a8c924e86bf76",
+        "Gateway": "172.19.0.1",
         "GlobalIPv6Address": "",
         "GlobalIPv6PrefixLen": 0,
         "IPAMConfig": null,
-        "IPAddress": "192.168.176.2",
-        "IPPrefixLen": 20,
+        "IPAddress": "172.19.0.2",
+        "IPPrefixLen": 16,
         "IPv6Gateway": "",
         "Links": null,
-        "MacAddress": "02:42:c0:a8:b0:02",
-        "NetworkID": "eb83309113719c036ee6bc21dbc3100ca8b9773b5ce5fe28e258de0a28858442"
+        "MacAddress": "02:42:ac:13:00:02",
+        "NetworkID": "a09aa9d50de6931b2198756f2925c529e2a8f03e375467b5932427c699da8a9b"
       }
     },
-    "Ports": {
-      "10001/udp": [
-        {
-          "HostIp": "0.0.0.0",
-          "HostPort": "10001"
-        },
-        {
-          "HostIp": "::",
-          "HostPort": "10001"
-        }
-      ],
-      "3478/udp": [
-        {
-          "HostIp": "0.0.0.0",
-          "HostPort": "3478"
-        },
-        {
-          "HostIp": "::",
-          "HostPort": "3478"
-        }
-      ],
-      "5514/udp": [
-        {
-          "HostIp": "0.0.0.0",
-          "HostPort": "5514"
-        },
-        {
-          "HostIp": "::",
-          "HostPort": "5514"
-        }
-      ],
-      "6789/tcp": [
-        {
-          "HostIp": "0.0.0.0",
-          "HostPort": "6789"
-        },
-        {
-          "HostIp": "::",
-          "HostPort": "6789"
-        }
-      ],
-      "8080/tcp": [
-        {
-          "HostIp": "0.0.0.0",
-          "HostPort": "8080"
-        },
-        {
-          "HostIp": "::",
-          "HostPort": "8080"
-        }
-      ],
-      "8443/tcp": [
-        {
-          "HostIp": "0.0.0.0",
-          "HostPort": "8443"
-        },
-        {
-          "HostIp": "::",
-          "HostPort": "8443"
-        }
-      ],
-      "8843/tcp": [
-        {
-          "HostIp": "0.0.0.0",
-          "HostPort": "8843"
-        },
-        {
-          "HostIp": "::",
-          "HostPort": "8843"
-        }
-      ],
-      "8880/tcp": [
-        {
-          "HostIp": "0.0.0.0",
-          "HostPort": "8880"
-        },
-        {
-          "HostIp": "::",
-          "HostPort": "8880"
-        }
-      ]
-    },
-    "SandboxID": "ed15507445659d474e3f713bd5fc89561d13458e8340e53822bfe58191827867",
-    "SandboxKey": "/var/run/docker/netns/ed1550744565",
+    "Ports": {},
+    "SandboxID": "3a66076a743255f0678c9ad0f300c4346ae70564633aa493e31683e4614d6d2f",
+    "SandboxKey": "/var/run/docker/netns/3a66076a7432",
     "SecondaryIPAddresses": null,
     "SecondaryIPv6Addresses": null
   },
-  "Path": "/usr/local/bin/docker-entrypoint.sh",
+  "Path": "/init",
   "Platform": "linux",
   "Portainer": {
     "ResourceControl": {
-      "Id": 59,
-      "ResourceId": "2_unifi_controller",
+      "Id": 46,
+      "ResourceId": "6_cloudflare_ddns",
       "SubResourceIds": [],
       "Type": 6,
       "UserAccesses": [],
@@ -394,55 +209,19 @@
     }
   },
   "ProcessLabel": "",
-  "ResolvConfPath": "/volume5/@docker/containers/9d18bffa79b2ac03e648f0b2b32b0014e37ea7cb9b4318cf00e1dfb251e24660/resolv.conf",
+  "ResolvConfPath": "/var/lib/docker/containers/ded1506786ee6efd97ed61d7411063b02475c9b56b1f3e6822f1d80986a47b33/resolv.conf",
   "RestartCount": 0,
   "State": {
     "Dead": false,
     "Error": "",
     "ExitCode": 0,
-    "FinishedAt": "2026-11-21T02:32:20.320778198Z",
-    "Health": {
-      "FailingStreak": 0,
-      "Log": [
-        {
-          "End": "2026-12-07T13:50:33.631015841-07:00",
-          "ExitCode": 0,
-          "Output": "HTTP/1.1 302 \r\nLocation: /manage\r\nDate: Mon, 07 Dec 2026 20:50:33 GMT\r\n\r\nHTTP/1.1 302 \r\nLocation: /manage/account/login?redirect=%2Fmanage\r\nDate: Mon, 07 Dec 2026 20:50:33 GMT\r\n\r\nHTTP/1.1 200 \r\nX-Frame-Options: SAMEORIGIN\r\nAccept-Ranges: bytes\r\nLast-Modified: Tue, 02 Dec 2025 10:08:55 GMT\r\nCache-Control: max-age=0\r\nExpires: Mon, 07 Dec 2026 20:50:33 GMT\r\nContent-Type: text/html;charset=ISO-8859-1\r\nContent-Length: 1088\r\nDate: Mon, 07 Dec 2026 20:50:33 GMT\r\n\r\n",
-          "Start": "2026-12-07T13:50:33.547241861-07:00"
-        },
-        {
-          "End": "2026-12-07T13:51:04.315805536-07:00",
-          "ExitCode": 0,
-          "Output": "HTTP/1.1 302 \r\nLocation: /manage\r\nDate: Mon, 07 Dec 2026 20:51:04 GMT\r\n\r\nHTTP/1.1 302 \r\nLocation: /manage/account/login?redirect=%2Fmanage\r\nDate: Mon, 07 Dec 2026 20:51:04 GMT\r\n\r\nHTTP/1.1 200 \r\nX-Frame-Options: SAMEORIGIN\r\nAccept-Ranges: bytes\r\nLast-Modified: Tue, 02 Dec 2025 10:08:55 GMT\r\nCache-Control: max-age=0\r\nExpires: Mon, 07 Dec 2026 20:51:04 GMT\r\nContent-Type: text/html;charset=ISO-8859-1\r\nContent-Length: 1088\r\nDate: Mon, 07 Dec 2026 20:51:04 GMT\r\n\r\n",
-          "Start": "2026-12-07T13:51:04.230148561-07:00"
-        },
-        {
-          "End": "2026-12-07T13:51:34.77049865-07:00",
-          "ExitCode": 0,
-          "Output": "HTTP/1.1 302 \r\nLocation: /manage\r\nDate: Mon, 07 Dec 2026 20:51:34 GMT\r\n\r\nHTTP/1.1 302 \r\nLocation: /manage/account/login?redirect=%2Fmanage\r\nDate: Mon, 07 Dec 2026 20:51:34 GMT\r\n\r\nHTTP/1.1 200 \r\nX-Frame-Options: SAMEORIGIN\r\nAccept-Ranges: bytes\r\nLast-Modified: Tue, 02 Dec 2025 10:08:55 GMT\r\nCache-Control: max-age=0\r\nExpires: Mon, 07 Dec 2026 20:51:34 GMT\r\nContent-Type: text/html;charset=ISO-8859-1\r\nContent-Length: 1088\r\nDate: Mon, 07 Dec 2026 20:51:34 GMT\r\n\r\n",
-          "Start": "2026-12-07T13:51:34.681137166-07:00"
-        },
-        {
-          "End": "2026-12-07T13:52:05.118668691-07:00",
-          "ExitCode": 0,
-          "Output": "HTTP/1.1 302 \r\nLocation: /manage\r\nDate: Mon, 07 Dec 2026 20:52:05 GMT\r\n\r\nHTTP/1.1 302 \r\nLocation: /manage/account/login?redirect=%2Fmanage\r\nDate: Mon, 07 Dec 2026 20:52:05 GMT\r\n\r\nHTTP/1.1 200 \r\nX-Frame-Options: SAMEORIGIN\r\nAccept-Ranges: bytes\r\nLast-Modified: Tue, 02 Dec 2025 10:08:55 GMT\r\nCache-Control: max-age=0\r\nExpires: Mon, 07 Dec 2026 20:52:05 GMT\r\nContent-Type: text/html;charset=ISO-8859-1\r\nContent-Length: 1088\r\nDate: Mon, 07 Dec 2026 20:52:05 GMT\r\n\r\n",
-          "Start": "2026-12-07T13:52:05.032656767-07:00"
-        },
-        {
-          "End": "2026-12-07T13:52:35.497531775-07:00",
-          "ExitCode": 0,
-          "Output": "HTTP/1.1 302 \r\nLocation: /manage\r\nDate: Mon, 07 Dec 2026 20:52:35 GMT\r\n\r\nHTTP/1.1 302 \r\nLocation: /manage/account/login?redirect=%2Fmanage\r\nDate: Mon, 07 Dec 2026 20:52:35 GMT\r\n\r\nHTTP/1.1 200 \r\nX-Frame-Options: SAMEORIGIN\r\nAccept-Ranges: bytes\r\nLast-Modified: Tue, 02 Dec 2025 10:08:55 GMT\r\nCache-Control: max-age=0\r\nExpires: Mon, 07 Dec 2026 20:52:35 GMT\r\nContent-Type: text/html;charset=ISO-8859-1\r\nContent-Length: 1088\r\nDate: Mon, 07 Dec 2026 20:52:35 GMT\r\n\r\n",
-          "Start": "2026-12-07T13:52:35.407183696-07:00"
-        }
-      ],
-      "Status": "healthy"
-    },
+    "FinishedAt": "2026-07-29T01:18:27.891444065Z",
     "OOMKilled": false,
     "Paused": false,
-    "Pid": 27561,
+    "Pid": 1325,
     "Restarting": false,
     "Running": true,
-    "StartedAt": "2026-11-21T02:36:44.168560624Z",
+    "StartedAt": "2026-07-29T01:18:59.162893327Z",
     "Status": "running"
   }
 }
