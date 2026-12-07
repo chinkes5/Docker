@@ -14,6 +14,7 @@ services:
       KEY: $BESZEL_AGENT_PUBLIC_KEY
       HUB_URL: $BESZEL_HUB_URL
       TOKEN: $BESZEL_AGENT_TOKEN
+      DISABLE_SYSTEMD: "true"
 # volumes:
 #   beszel_agent_data:
 #     driver: local

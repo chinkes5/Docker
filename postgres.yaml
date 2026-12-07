@@ -6,20 +6,23 @@ services:
     container_name: postgres_main
     restart: unless-stopped
     environment:
-      POSTGRES_USER: admin
-      POSTGRES_PASSWORD: supersecret
-      POSTGRES_DB: defaultdb
+      POSTGRES_USER: ${POSTGRES_USER:-postgres-docker}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./init-scripts:/docker-entrypoint-initdb.d
+      - /volume5/docker/init-db.sh:/docker-entrypoint-initdb.d/init-db.sh
     networks:
       - monitor_net
     ports:
-      - "5432:5432"
+      - "5433:5432"
 
 volumes:
   postgres_data:
+    external: true
+    name: monitoring_postgres_data
 
 networks:
   monitor_net:
-    driver: bridge
+    external: true
+    name: monitor_net

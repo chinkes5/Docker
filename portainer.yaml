@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  portainer:
+    image: portainer/portainer-ce:2.45.4
+    container_name: portainer
+    restart: always
+    network_mode: bridge
+    ports:
+      - "8000:8000"
+      - "9000:9000"
+      - "9443:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /volume5/docker/portainer:/data

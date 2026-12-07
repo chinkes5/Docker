@@ -1,0 +1,448 @@
+{
+  "AppArmorProfile": "docker-default",
+  "Args": ["unifi"],
+  "Config": {
+    "AttachStderr": true,
+    "AttachStdin": false,
+    "AttachStdout": true,
+    "Cmd": ["unifi"],
+    "Domainname": "",
+    "Entrypoint": ["/usr/local/bin/docker-entrypoint.sh"],
+    "Env": [
+      "SYSTEM_IP=192.168.1.112",
+      "TZ=America/Denver",
+      "PUID=100",
+      "PGID=1026",
+      "UNIFI_DB_HOST=127.0.0.1",
+      "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "BASEDIR=/usr/lib/unifi",
+      "DATADIR=/unifi/data",
+      "LOGDIR=/unifi/log",
+      "CERTDIR=/unifi/cert",
+      "RUNDIR=/unifi/run",
+      "ORUNDIR=/var/run/unifi",
+      "ODATADIR=/var/lib/unifi",
+      "OLOGDIR=/var/log/unifi",
+      "CERTNAME=cert.pem",
+      "CERT_PRIVATE_NAME=privkey.pem",
+      "CERT_IS_CHAIN=false",
+      "GOSU_VERSION=1.10",
+      "BIND_PRIV=true",
+      "RUNAS_UID0=true",
+      "UNIFI_GID=999",
+      "UNIFI_UID=999"
+    ],
+    "ExposedPorts": {
+      "10001/udp": {},
+      "3478/udp": {},
+      "5514/udp": {},
+      "6789/tcp": {},
+      "8080/tcp": {},
+      "8443/tcp": {},
+      "8843/tcp": {},
+      "8880/tcp": {}
+    },
+    "Healthcheck": {
+      "StartPeriod": 300000000000,
+      "Test": ["CMD-SHELL", "/usr/local/bin/docker-healthcheck.sh || exit 1"]
+    },
+    "Hostname": "9d18bffa79b2",
+    "Image": "jacobalberty/unifi:v10.0.162",
+    "Labels": {
+      "com.centurylinklabs.watchtower.enable": "false",
+      "com.docker.compose.config-hash": "3089650b9272e70f91d9a9773593352dc957af58419f5030ee83fb1ed7c222f7",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:215c29df220ea8fa2d8dafa33dc8537ad8aa101ae1fcd89d9172b9225955d86c",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "unifi_controller",
+      "com.docker.compose.project.config_files": "/data/compose/135/docker-compose.yml",
+      "com.docker.compose.project.working_dir": "/data/compose/135",
+      "com.docker.compose.replace": "unifi_controller_controller",
+      "com.docker.compose.service": "controller",
+      "com.docker.compose.version": "",
+      "maintainer": "Jacob Alberty <jacob.alberty@foundigital.com>",
+      "org.opencontainers.image.created": "2025-12-12T05:26:06.142Z",
+      "org.opencontainers.image.description": "Unifi Docker files",
+      "org.opencontainers.image.licenses": "MIT",
+      "org.opencontainers.image.ref.name": "ubuntu",
+      "org.opencontainers.image.revision": "013d78ae7894ef8faadde6aee5328e30230dc1fc",
+      "org.opencontainers.image.source": "https://github.com/jacobalberty/unifi-docker",
+      "org.opencontainers.image.title": "unifi-docker",
+      "org.opencontainers.image.url": "https://github.com/jacobalberty/unifi-docker",
+      "org.opencontainers.image.version": "v10.0.162"
+    },
+    "OnBuild": null,
+    "OpenStdin": false,
+    "StdinOnce": false,
+    "Tty": false,
+    "User": "",
+    "Volumes": {
+      "/unifi": {},
+      "/unifi/run": {}
+    },
+    "WorkingDir": "/unifi"
+  },
+  "Created": "2026-10-13T20:04:53.362207067Z",
+  "Driver": "btrfs",
+  "ExecIDs": null,
+  "GraphDriver": {
+    "Data": null,
+    "Name": "btrfs"
+  },
+  "HostConfig": {
+    "AutoRemove": false,
+    "Binds": ["unifi_controller_unifi-data:/unifi:rw"],
+    "BlkioDeviceReadBps": null,
+    "BlkioDeviceReadIOps": null,
+    "BlkioDeviceWriteBps": null,
+    "BlkioDeviceWriteIOps": null,
+    "BlkioWeight": 0,
+    "BlkioWeightDevice": null,
+    "CapAdd": null,
+    "CapDrop": null,
+    "Cgroup": "",
+    "CgroupParent": "",
+    "CgroupnsMode": "host",
+    "ConsoleSize": [0, 0],
+    "ContainerIDFile": "",
+    "CpuCount": 0,
+    "CpuPercent": 0,
+    "CpuPeriod": 0,
+    "CpuQuota": 0,
+    "CpuRealtimePeriod": 0,
+    "CpuRealtimeRuntime": 0,
+    "CpuShares": 0,
+    "CpusetCpus": "",
+    "CpusetMems": "",
+    "DeviceCgroupRules": null,
+    "DeviceRequests": null,
+    "Devices": null,
+    "Dns": [],
+    "DnsOptions": [],
+    "DnsSearch": [],
+    "ExtraHosts": [],
+    "GroupAdd": null,
+    "IOMaximumBandwidth": 0,
+    "IOMaximumIOps": 0,
+    "Init": true,
+    "IpcMode": "private",
+    "Isolation": "",
+    "Links": null,
+    "LogConfig": {
+      "Config": {},
+      "Type": "db"
+    },
+    "MaskedPaths": [
+      "/proc/asound",
+      "/proc/acpi",
+      "/proc/kcore",
+      "/proc/keys",
+      "/proc/latency_stats",
+      "/proc/timer_list",
+      "/proc/timer_stats",
+      "/proc/sched_debug",
+      "/proc/scsi",
+      "/sys/firmware"
+    ],
+    "Memory": 0,
+    "MemoryReservation": 0,
+    "MemorySwap": 0,
+    "MemorySwappiness": null,
+    "NanoCpus": 0,
+    "NetworkMode": "unifi",
+    "OomKillDisable": false,
+    "OomScoreAdj": 0,
+    "PidMode": "",
+    "PidsLimit": null,
+    "PortBindings": {
+      "10001/udp": [
+        {
+          "HostIp": "",
+          "HostPort": "10001"
+        }
+      ],
+      "3478/udp": [
+        {
+          "HostIp": "",
+          "HostPort": "3478"
+        }
+      ],
+      "5514/udp": [
+        {
+          "HostIp": "",
+          "HostPort": "5514"
+        }
+      ],
+      "6789/tcp": [
+        {
+          "HostIp": "",
+          "HostPort": "6789"
+        }
+      ],
+      "8080/tcp": [
+        {
+          "HostIp": "",
+          "HostPort": "8080"
+        }
+      ],
+      "8443/tcp": [
+        {
+          "HostIp": "",
+          "HostPort": "8443"
+        }
+      ],
+      "8843/tcp": [
+        {
+          "HostIp": "",
+          "HostPort": "8843"
+        }
+      ],
+      "8880/tcp": [
+        {
+          "HostIp": "",
+          "HostPort": "8880"
+        }
+      ]
+    },
+    "Privileged": false,
+    "PublishAllPorts": false,
+    "ReadonlyPaths": [
+      "/proc/bus",
+      "/proc/fs",
+      "/proc/irq",
+      "/proc/sys",
+      "/proc/sysrq-trigger"
+    ],
+    "ReadonlyRootfs": false,
+    "RestartPolicy": {
+      "MaximumRetryCount": 0,
+      "Name": "always"
+    },
+    "Runtime": "runc",
+    "SecurityOpt": null,
+    "ShmSize": 67108864,
+    "UTSMode": "",
+    "Ulimits": null,
+    "UsernsMode": "",
+    "VolumeDriver": "",
+    "VolumesFrom": null
+  },
+  "HostnamePath": "/volume5/@docker/containers/9d18bffa79b2ac03e648f0b2b32b0014e37ea7cb9b4318cf00e1dfb251e24660/hostname",
+  "HostsPath": "/volume5/@docker/containers/9d18bffa79b2ac03e648f0b2b32b0014e37ea7cb9b4318cf00e1dfb251e24660/hosts",
+  "Id": "9d18bffa79b2ac03e648f0b2b32b0014e37ea7cb9b4318cf00e1dfb251e24660",
+  "Image": "sha256:215c29df220ea8fa2d8dafa33dc8537ad8aa101ae1fcd89d9172b9225955d86c",
+  "LogPath": "/volume5/@docker/containers/9d18bffa79b2ac03e648f0b2b32b0014e37ea7cb9b4318cf00e1dfb251e24660/log.db",
+  "MountLabel": "",
+  "Mounts": [
+    {
+      "Destination": "/unifi",
+      "Driver": "local",
+      "Mode": "rw",
+      "Name": "unifi_controller_unifi-data",
+      "Propagation": "",
+      "RW": true,
+      "Source": "/volume5/@docker/volumes/unifi_controller_unifi-data/_data",
+      "Type": "volume"
+    },
+    {
+      "Destination": "/unifi/run",
+      "Driver": "local",
+      "Mode": "",
+      "Name": "b7a70685e2683e0718fe42ceca2f0adbcece092c221fd6a155b564012b4a5a12",
+      "Propagation": "",
+      "RW": true,
+      "Source": "/volume5/@docker/volumes/b7a70685e2683e0718fe42ceca2f0adbcece092c221fd6a155b564012b4a5a12/_data",
+      "Type": "volume"
+    }
+  ],
+  "Name": "/unifi_controller_controller",
+  "NetworkSettings": {
+    "Bridge": "",
+    "EndpointID": "",
+    "Gateway": "",
+    "GlobalIPv6Address": "",
+    "GlobalIPv6PrefixLen": 0,
+    "HairpinMode": false,
+    "IPAddress": "",
+    "IPPrefixLen": 0,
+    "IPv6Gateway": "",
+    "LinkLocalIPv6Address": "",
+    "LinkLocalIPv6PrefixLen": 0,
+    "MacAddress": "",
+    "Networks": {
+      "unifi": {
+        "Aliases": [
+          "unifi_controller_controller",
+          "controller",
+          "9d18bffa79b2"
+        ],
+        "DriverOpts": null,
+        "EndpointID": "348854828bbe5e018082ce7c6f512448e338ffffccd77d86d21f219c49aba371",
+        "Gateway": "192.168.176.1",
+        "GlobalIPv6Address": "",
+        "GlobalIPv6PrefixLen": 0,
+        "IPAMConfig": null,
+        "IPAddress": "192.168.176.2",
+        "IPPrefixLen": 20,
+        "IPv6Gateway": "",
+        "Links": null,
+        "MacAddress": "02:42:c0:a8:b0:02",
+        "NetworkID": "eb83309113719c036ee6bc21dbc3100ca8b9773b5ce5fe28e258de0a28858442"
+      }
+    },
+    "Ports": {
+      "10001/udp": [
+        {
+          "HostIp": "0.0.0.0",
+          "HostPort": "10001"
+        },
+        {
+          "HostIp": "::",
+          "HostPort": "10001"
+        }
+      ],
+      "3478/udp": [
+        {
+          "HostIp": "0.0.0.0",
+          "HostPort": "3478"
+        },
+        {
+          "HostIp": "::",
+          "HostPort": "3478"
+        }
+      ],
+      "5514/udp": [
+        {
+          "HostIp": "0.0.0.0",
+          "HostPort": "5514"
+        },
+        {
+          "HostIp": "::",
+          "HostPort": "5514"
+        }
+      ],
+      "6789/tcp": [
+        {
+          "HostIp": "0.0.0.0",
+          "HostPort": "6789"
+        },
+        {
+          "HostIp": "::",
+          "HostPort": "6789"
+        }
+      ],
+      "8080/tcp": [
+        {
+          "HostIp": "0.0.0.0",
+          "HostPort": "8080"
+        },
+        {
+          "HostIp": "::",
+          "HostPort": "8080"
+        }
+      ],
+      "8443/tcp": [
+        {
+          "HostIp": "0.0.0.0",
+          "HostPort": "8443"
+        },
+        {
+          "HostIp": "::",
+          "HostPort": "8443"
+        }
+      ],
+      "8843/tcp": [
+        {
+          "HostIp": "0.0.0.0",
+          "HostPort": "8843"
+        },
+        {
+          "HostIp": "::",
+          "HostPort": "8843"
+        }
+      ],
+      "8880/tcp": [
+        {
+          "HostIp": "0.0.0.0",
+          "HostPort": "8880"
+        },
+        {
+          "HostIp": "::",
+          "HostPort": "8880"
+        }
+      ]
+    },
+    "SandboxID": "ed15507445659d474e3f713bd5fc89561d13458e8340e53822bfe58191827867",
+    "SandboxKey": "/var/run/docker/netns/ed1550744565",
+    "SecondaryIPAddresses": null,
+    "SecondaryIPv6Addresses": null
+  },
+  "Path": "/usr/local/bin/docker-entrypoint.sh",
+  "Platform": "linux",
+  "Portainer": {
+    "ResourceControl": {
+      "Id": 59,
+      "ResourceId": "2_unifi_controller",
+      "SubResourceIds": [],
+      "Type": 6,
+      "UserAccesses": [],
+      "TeamAccesses": [],
+      "Public": false,
+      "AdministratorsOnly": true,
+      "System": false
+    }
+  },
+  "ProcessLabel": "",
+  "ResolvConfPath": "/volume5/@docker/containers/9d18bffa79b2ac03e648f0b2b32b0014e37ea7cb9b4318cf00e1dfb251e24660/resolv.conf",
+  "RestartCount": 0,
+  "State": {
+    "Dead": false,
+    "Error": "",
+    "ExitCode": 0,
+    "FinishedAt": "2026-11-21T02:32:20.320778198Z",
+    "Health": {
+      "FailingStreak": 0,
+      "Log": [
+        {
+          "End": "2026-12-07T13:50:33.631015841-07:00",
+          "ExitCode": 0,
+          "Output": "HTTP/1.1 302 \r\nLocation: /manage\r\nDate: Mon, 07 Dec 2026 20:50:33 GMT\r\n\r\nHTTP/1.1 302 \r\nLocation: /manage/account/login?redirect=%2Fmanage\r\nDate: Mon, 07 Dec 2026 20:50:33 GMT\r\n\r\nHTTP/1.1 200 \r\nX-Frame-Options: SAMEORIGIN\r\nAccept-Ranges: bytes\r\nLast-Modified: Tue, 02 Dec 2025 10:08:55 GMT\r\nCache-Control: max-age=0\r\nExpires: Mon, 07 Dec 2026 20:50:33 GMT\r\nContent-Type: text/html;charset=ISO-8859-1\r\nContent-Length: 1088\r\nDate: Mon, 07 Dec 2026 20:50:33 GMT\r\n\r\n",
+          "Start": "2026-12-07T13:50:33.547241861-07:00"
+        },
+        {
+          "End": "2026-12-07T13:51:04.315805536-07:00",
+          "ExitCode": 0,
+          "Output": "HTTP/1.1 302 \r\nLocation: /manage\r\nDate: Mon, 07 Dec 2026 20:51:04 GMT\r\n\r\nHTTP/1.1 302 \r\nLocation: /manage/account/login?redirect=%2Fmanage\r\nDate: Mon, 07 Dec 2026 20:51:04 GMT\r\n\r\nHTTP/1.1 200 \r\nX-Frame-Options: SAMEORIGIN\r\nAccept-Ranges: bytes\r\nLast-Modified: Tue, 02 Dec 2025 10:08:55 GMT\r\nCache-Control: max-age=0\r\nExpires: Mon, 07 Dec 2026 20:51:04 GMT\r\nContent-Type: text/html;charset=ISO-8859-1\r\nContent-Length: 1088\r\nDate: Mon, 07 Dec 2026 20:51:04 GMT\r\n\r\n",
+          "Start": "2026-12-07T13:51:04.230148561-07:00"
+        },
+        {
+          "End": "2026-12-07T13:51:34.77049865-07:00",
+          "ExitCode": 0,
+          "Output": "HTTP/1.1 302 \r\nLocation: /manage\r\nDate: Mon, 07 Dec 2026 20:51:34 GMT\r\n\r\nHTTP/1.1 302 \r\nLocation: /manage/account/login?redirect=%2Fmanage\r\nDate: Mon, 07 Dec 2026 20:51:34 GMT\r\n\r\nHTTP/1.1 200 \r\nX-Frame-Options: SAMEORIGIN\r\nAccept-Ranges: bytes\r\nLast-Modified: Tue, 02 Dec 2025 10:08:55 GMT\r\nCache-Control: max-age=0\r\nExpires: Mon, 07 Dec 2026 20:51:34 GMT\r\nContent-Type: text/html;charset=ISO-8859-1\r\nContent-Length: 1088\r\nDate: Mon, 07 Dec 2026 20:51:34 GMT\r\n\r\n",
+          "Start": "2026-12-07T13:51:34.681137166-07:00"
+        },
+        {
+          "End": "2026-12-07T13:52:05.118668691-07:00",
+          "ExitCode": 0,
+          "Output": "HTTP/1.1 302 \r\nLocation: /manage\r\nDate: Mon, 07 Dec 2026 20:52:05 GMT\r\n\r\nHTTP/1.1 302 \r\nLocation: /manage/account/login?redirect=%2Fmanage\r\nDate: Mon, 07 Dec 2026 20:52:05 GMT\r\n\r\nHTTP/1.1 200 \r\nX-Frame-Options: SAMEORIGIN\r\nAccept-Ranges: bytes\r\nLast-Modified: Tue, 02 Dec 2025 10:08:55 GMT\r\nCache-Control: max-age=0\r\nExpires: Mon, 07 Dec 2026 20:52:05 GMT\r\nContent-Type: text/html;charset=ISO-8859-1\r\nContent-Length: 1088\r\nDate: Mon, 07 Dec 2026 20:52:05 GMT\r\n\r\n",
+          "Start": "2026-12-07T13:52:05.032656767-07:00"
+        },
+        {
+          "End": "2026-12-07T13:52:35.497531775-07:00",
+          "ExitCode": 0,
+          "Output": "HTTP/1.1 302 \r\nLocation: /manage\r\nDate: Mon, 07 Dec 2026 20:52:35 GMT\r\n\r\nHTTP/1.1 302 \r\nLocation: /manage/account/login?redirect=%2Fmanage\r\nDate: Mon, 07 Dec 2026 20:52:35 GMT\r\n\r\nHTTP/1.1 200 \r\nX-Frame-Options: SAMEORIGIN\r\nAccept-Ranges: bytes\r\nLast-Modified: Tue, 02 Dec 2025 10:08:55 GMT\r\nCache-Control: max-age=0\r\nExpires: Mon, 07 Dec 2026 20:52:35 GMT\r\nContent-Type: text/html;charset=ISO-8859-1\r\nContent-Length: 1088\r\nDate: Mon, 07 Dec 2026 20:52:35 GMT\r\n\r\n",
+          "Start": "2026-12-07T13:52:35.407183696-07:00"
+        }
+      ],
+      "Status": "healthy"
+    },
+    "OOMKilled": false,
+    "Paused": false,
+    "Pid": 27561,
+    "Restarting": false,
+    "Running": true,
+    "StartedAt": "2026-11-21T02:36:44.168560624Z",
+    "Status": "running"
+  }
+}

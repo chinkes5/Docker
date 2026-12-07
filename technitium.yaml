@@ -12,7 +12,7 @@ services:
 
     environment:
       - DNS_SERVER_DOMAIN=chinkes.huis
-      - DNS_SERVER_ADMIN_PASSWORD=$PASSWORD
+      - DNS_SERVER_ADMIN_PASSWORD=${PASSWORD}
 
     volumes:
   beszel_data:
